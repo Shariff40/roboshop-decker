@@ -28,8 +28,8 @@ services:
     image: cart:1.0.0
     container_name: cart
     environment:
-      REDIS_HOST: "redis" \
-      CATALOGUE_HOST: "catalogue" \
+      REDIS_HOST: "redis"
+      CATALOGUE_HOST: "catalogue"
       CATALOGUE_PORT: "8080"
 
 
