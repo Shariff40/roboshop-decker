@@ -3,4 +3,5 @@ WORKDIR /app
 EXPOSE 8080
 COPY *.py .
 COPY requirements.txt .
+RUN pip install -r requirements.txt
 CMD ["gunicorn", "--config", "gunicorn.conf.py", "payment:app", "--no-control-socket", "payment:app"]
