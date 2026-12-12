@@ -20,6 +20,28 @@ services:
       - redis
       - mongodb
 
+services:
+  mongodb:
+    image: mongodb:1.0.0
+    build: ./mongodb
+    container_name: mongodb
+  catalogue:
+    build: ./catalogue
+    image: catalogue:1.0.0
+    container_name: catalogue
+    depends_on:
+      - mongodb
+  redis:
+    container_name: redis
+    image: redis:7.4.12
+  user:
+    image: user:1.0.0
+    build: ./user
+    container_name: user
+    depends_on:
+      - redis
+      - mongodb
+
 networks:
     default:
       driver: bridge
