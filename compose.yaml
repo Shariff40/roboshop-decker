@@ -66,6 +66,8 @@ services:
       AMQP_HOST: "rabbitmq"
       AMQP_USER: "roboshop"
       AMQP_PASS: "roboshop123"
+    depends_on:
+      - rabbitmq
 
 networks:
   default:
