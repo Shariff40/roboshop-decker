@@ -11,7 +11,14 @@ services:
       - mongodb
   redis:
     container_name: redis
-    image: redis:
+    image: redis: 7.4.12
+  user:
+    image: user:1.0.0
+    build: ./user
+    container_name: user
+    depends_on:
+      - redis
+      - mongodb
 
 networks:
     default:
