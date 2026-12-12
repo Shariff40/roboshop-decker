@@ -40,4 +40,3 @@ db.users.insertOne({
     createdAt: new Date().toISOString()
 });
 db.users.createIndex({ name: 1 }, { unique: true });
-j 
