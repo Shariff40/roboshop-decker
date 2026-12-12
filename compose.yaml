@@ -11,7 +11,7 @@ services:
       - mongodb
   redis:
     container_name: redis
-    image: redis: 7.4.12
+    image: redis:7.4.12
   user:
     image: user:1.0.0
     build: ./user
