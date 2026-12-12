@@ -37,7 +37,17 @@ services:
     container_name: mysql
     environment:
       MYSQL_ROOT_PASSWORD: "RoboShop@1"
-
+  shipping:
+    build: ./shipping
+    container_name: shipping
+    image: shipping:1.0.0
+    environment:
+      CART_ENDPOINT: "cart:8080"
+      DB_HOST: "mysql"
+      DB_USER: "shipping"
+      DB_PASSWORD: "RoboShop@1"
+    depends_on:
+    - mysql
 networks:
   default:
     external: true
