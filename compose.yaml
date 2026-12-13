@@ -6,11 +6,11 @@ services:
     volumes:
     - mongodb-data:/data/db
   catalogue:
-    build: ./catalogue
     image: shariff40/catalogue:1.0.0
+    build: ./catalogue
     container_name: catalogue
     environment:
-      - MONDO_URL: mongodb://mongodb:27017/catalogue
+      - MONGO_URL: mongodb://mongodb:27017/catalogue
     depends_on:
       - mongodb
 
