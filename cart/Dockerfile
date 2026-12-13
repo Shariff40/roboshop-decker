@@ -14,7 +14,6 @@ EXPOSE  8080
 USER roboshop
 CMD ["node", "server.js"]
 
-
 # FROM node:24.23.0
 # EXPOSE 8080
 # WORKDIR /app
