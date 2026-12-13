@@ -1,13 +1,13 @@
 services:
   mongodb:
-    image: mongodb:1.0.0
+    image: shariff40/mongodb:1.0.0
     build: ./mongodb
     container_name: mongodb
     volumes:
     - mongoda-data:/data/db
   catalogue:
     build: ./catalogue
-    image: catalogue:1.0.0
+    image: shariff40/catalogue:1.0.0
     container_name: catalogue
     depends_on:
       - mongodb
@@ -19,7 +19,7 @@ services:
       -redis-data:/data
 
   user:
-    image: user:1.0.0
+    image: shariff40/user:1.0.0
     build: ./user
     container_name: user
     depends_on:
@@ -28,7 +28,7 @@ services:
 
   cart:
     build: ./cart
-    image: cart:1.0.0
+    image: shariff40/cart:1.0.0
     container_name: cart
     environment:
       REDIS_HOST: "redis"
@@ -36,7 +36,7 @@ services:
       CATALOGUE_PORT: "8080"
   mysql:
     build: ./mysql
-    image: mysql:1.0.0
+    image: shariff40/mysql:1.0.0
     container_name: mysql
     environment:
       MYSQL_ROOT_PASSWORD: "RoboShop@1"
@@ -45,7 +45,7 @@ services:
   shipping:
     build: ./shipping
     container_name: shipping
-    image: shipping:1.0.0
+    image: shariff40/shipping:1.0.0
     environment:
       CART_ENDPOINT: "cart:8080"
       DB_HOST: "mysql"
@@ -63,7 +63,7 @@ services:
     - rabbitmq-data:/var/lib/rabbitmq
   
   payment:
-    image: payment:1.0.0
+    image: shariff40/payment:1.0.0
     container_name: payment
     build: ./payment
     environment:
@@ -77,7 +77,7 @@ services:
     depends_on:
       - rabbitmq
   frontend:
-    image: frontend:1.0.0
+    image: shariff40/frontend:1.0.0
     container_name: frontend
     build: ./frontend
     ports:
