@@ -10,7 +10,7 @@ services:
     build: ./catalogue
     container_name: catalogue
     environment:
-      - MONGO_URL: mongodb://mongodb:27017/catalogue
+      - MONGO_URL: "mongodb://mongodb:27017/catalogue"
     depends_on:
       - mongodb
 
