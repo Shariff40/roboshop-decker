@@ -1,4 +1,4 @@
-FROM node:24.23.0
+FROM node:24.23.0 AS builder
 EXPOSE 8080
 WORKDIR /app
 COPY package.json ./
