@@ -4,6 +4,12 @@ WORKDIR /app
 COPY package.json ./
 COPY *.js ./
 RUN npm install
-ENV MONGO_URL="mongodb://mongodb:27017/users"
-ENV REDIS_URL="redis://redis:6379"
+
+FROM node:24.23.0-alpine3.24
+WORKDIR /app
+RUN addgroup -S roboshop && adduser -S roboshop -G roboshop && \
+    chown -R roboshop:roboshop /app
+COPY --from=builder /app /app
+EXPOSE  8080
+USER roboshop
 CMD ["node", "server.js"]
