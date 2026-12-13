@@ -7,11 +7,15 @@
 # ENV MONGO_URL="mongodb://mongodb:27017/catalogue"
 # CMD ["node", "server.js"]
 
-FROM node:24.23.0-alpine3.24
-EXPOSE 8080
+FROM node:24.23.0-alpine3.24 AS builder
 WORKDIR /app
 COPY package.json ./
 COPY *.js ./
 RUN npm install
 ENV MONGO_URL="mongodb://mongodb:27017/catalogue"
+
+FROM node:24.23.0-alpine3.24
+WORKDIR /app
+COPY --from=builder /app /app
+EXPOSE  8080
 CMD ["node", "server.js"]
